@@ -16,6 +16,7 @@ jobs:
   test:
     name: Test (Node ${{ matrix.node-version }})
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
@@ -39,6 +40,9 @@ jobs:
             fontconfig \
             fonts-dejavu-core \
             poppler-utils
+
+      - name: Enable Chromium user-namespace sandbox on Ubuntu
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
 
       - name: Install npm dependencies
         run: npm ci
