@@ -2,12 +2,12 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/banner-dark.png" />
     <source media="(prefers-color-scheme: light)" srcset="docs/images/banner-light.png" />
-    <img src="docs/images/banner-dark.png" alt="Carton — open-source local design editor and Paper MCP alternative" width="760" />
+    <img src="docs/images/banner-dark.png" alt="Carton" width="760" />
   </picture>
 
   <p>
-    <strong>An open-source, Fully and completely Vibe coded local alternative to Paper and Paper MCP.</strong><br />
-    Currently Linux design editor and MCP server where you and coding agents edit the same canvas.
+    <strong>The free, open-source, local-first alternative to Paper.design and Paper MCP.</strong><br />
+    Completely vibe-coded. Obsessively optimized. Zero Carton subscriptions.
   </p>
 
   <p>
@@ -22,31 +22,40 @@
 
   <p>
     <a href="#quick-start">Quick start</a> ·
-    <a href="#connect-an-mcp-client">Connect MCP</a> ·
-    <a href="#try-the-included-example">Example</a> ·
+    <a href="#connect-an-mcp-client">Connect Codex or Claude Code</a> ·
+    <a href="docs/paper-mcp.md">Switch from Paper MCP</a> ·
+    <a href="docs/carton-vs-paper.md">Carton vs. Paper</a> ·
     <a href="#workflows">Workflows</a> ·
     <a href="CONTRIBUTING.md">Contributing</a>
   </p>
 </div>
 
-![Carton editor showing desktop and mobile billing artboards with the Layers tree and Design inspector](docs/images/carton-editor.png)
+Carton is an MIT-licensed Linux design editor and MCP server for rapid UI prototyping with Codex, Claude Code, Cursor, and other MCP clients. You and your agent edit the same canvas using real HTML, CSS, and SVG. Your workspace lives in a local SQLite database, and agents can keep working with the editor closed.
 
-Carton is a local Linux design tool built around real HTML, CSS, and SVG layers. You can open it as a desktop app to arrange artboards, edit styles, manage CSS tokens, and pin comments, while agents like Claude Code or Codex read and write the exact same workspace over MCP.
+I built Carton to replace Paper and Paper MCP for my own agent-driven design work. It does 100% of what I needed that workflow to do locally, from importing existing UI and making editable prototypes to checking layouts and exporting the results. Yes, the whole thing was vibe-coded. The agents wrote the design app. Now they have somewhere to put their designs.
 
-Everything lives in a local SQLite database on your machine. You do not need a cloud account or a hosted backend, and `carton mcp` still works headlessly when the editor window is closed.
+![Carton’s Linux design editor showing desktop and mobile billing artboards, editable layers, and the design inspector](docs/images/carton-editor.png)
 
 ## Paper and Paper MCP compatibility
 
-Carton implements the 41 tool names and input schemas from Paper MCP (`src/catalog.json`), so existing prompts, skills, and agent workflows written for Paper work locally out of the box. On top of that base surface, Carton adds 6 tools for workflows that usually take too many round trips:
+Carton exposes **47 MCP tools**, with **41 of 41 tool names** and their base input fields from the Paper MCP catalog snapshot shipped in this repo. Reuse prompts and skills from that toolset with Carton’s local workspace. The migration guide covers server names, file IDs, and which workflows carry over. [Paper MCP compatibility and migration guide](docs/paper-mcp.md)
 
-| Capability | Details |
+| Carton MCP tool | What it does |
 | --- | --- |
-| Compatible MCP tools (41) | Files, folders, pages, artboards, HTML/CSS writing, style updates, text edits, tokens, comments, JSX export, screenshots, PNG/PDF export |
-| Batch manifests (`sync_boards`) | Build and update multiple boards from HTML templates, shared CSS, data, and locale/state/viewport matrices, with Chromium layout linting and cached exports |
-| Live web import (`import_url`) | Capture a running local or remote route across multiple viewports and interactive states into editable layers |
-| Component import (`import_component`) | Render local React/Vite, Storybook, or Next.js components directly into editable artboards |
-| Active tab capture (`capture_element`) | Pull an open page or selector from an agent-controlled Chromium DevTools port, CLI, or Playwright script |
-| Vector & asset helpers | Update individual SVG attributes by node ID (`update_vector_attributes`) and insert local images without sending image bytes through the model (`insert_image`) |
+| `sync_boards` | Generate, update, lint, and export batches of artboards from HTML, CSS, and data on disk |
+| `import_url` | Import a running web app across viewports and interaction states as editable layers |
+| `import_component` | Bring local React, Next.js, or Storybook UI into editable artboards |
+| `capture_element` | Capture an existing Chromium tab or element from the agent’s browser session |
+| `update_vector_attributes` | Edit SVG geometry and paint in place while keeping layer IDs |
+| `insert_image` | Use an image from disk without sending its bytes through the model |
+
+## Faster prototyping at $0 in Carton fees
+
+- **Fewer calls.** Fill an artboard with HTML in one call. Use `sync_boards` to build, lint, and export a whole set of screens from one manifest, including mobile, desktop, and Arabic RTL variants.
+- **Less repeated work.** Sync rewrites only changed boards and reuses cached exports when their content matches. Screenshots render the requested artboard, and Chromium stays warm between renders.
+- **Smaller tool payloads.** Pass HTML, CSS, and images by local path. Large edits return compact layer summaries, and inline screenshots support crops and have a size cap.
+
+Carton charges $0 for the editor and MCP server. There’s no Carton account, hosted backend, or MCP call quota. Your coding agent or model provider may have its own fees. [Carton vs. Paper pricing and workflows](docs/carton-vs-paper.md)
 
 ## Quick start
 
@@ -57,7 +66,7 @@ Carton targets Linux and needs:
 - Node.js 22.13 or newer and npm
 - System Chromium or Google Chrome (used for rendering, linting, and imports)
 - Fontconfig and FFmpeg
-- Poppler (`pdftotext`) if you run the PDF export tests
+- Poppler (`pdftotext`) and the `sqlite3` CLI if you run the test suite
 - Optional: system Electron (falls back to a dedicated Chromium `--app` window if Electron is absent)
 
 ### Install and run from source
@@ -66,7 +75,6 @@ Carton targets Linux and needs:
 git clone https://github.com/fbal98/carton.git
 cd carton
 npm ci
-npm test
 npm start
 ```
 
@@ -94,6 +102,7 @@ Open Carton and click **Connect MCP** in the top bar to copy a ready-to-paste st
 {
   "mcpServers": {
     "carton": {
+      "type": "stdio",
       "command": "carton",
       "args": ["mcp"]
     }
@@ -101,17 +110,19 @@ Open Carton and click **Connect MCP** in the top bar to copy a ready-to-paste st
 }
 ```
 
-For Claude Code or Codex CLI:
+Use the command for your coding agent:
 
 ```sh
-# Claude Code
-claude mcp add carton -- carton mcp
-
 # Codex CLI
 codex mcp add carton -- carton mcp
+
+# Claude Code
+claude mcp add carton -- carton mcp
 ```
 
-This repository also includes a checked-in `.codex/config.toml` that connects `carton mcp` and enables the main design, import, sync, and vector tools.
+Use the absolute path to the installed `carton` command if your client has a different `PATH`. This repository’s `.codex/config.toml` enables a subset of frequently used design, import, sync, and vector tools.
+
+For Cursor, put the JSON above in your project’s `.cursor/mcp.json`. [Cursor MCP setup](https://cursor.com/docs/mcp)
 
 When the editor is open, `carton mcp` relays calls to it so changes appear live on the canvas. When no editor is running, `carton mcp` operates directly on the SQLite workspace database, and the editor picks up the changes the next time it opens. Set `CARTON_HEADLESS=0` if you want calls to require a running editor window.
 
@@ -121,7 +132,7 @@ The repo ships a synthetic two-board example under [`examples/pricing/`](example
 
 Once your MCP client is connected, ask your agent:
 
-> Call `get_basic_info`, then run `sync_boards` on `/absolute/path/to/carton/examples/pricing/boards.json` and open the result in Carton.
+> Call `get_basic_info` to get the active `fileId`. Then call `sync_boards` with that `fileId` and `manifestPath` set to `/absolute/path/to/carton/examples/pricing/boards.json`. Show me the artboards and summarize any lint findings.
 
 Carton will resolve the shared stylesheet and CSS custom properties, create the **Billing · Desktop** and **Billing · Mobile** artboards, run Chromium layout and contrast checks on both viewports, and export PNGs plus a combined PDF.
 
@@ -135,7 +146,7 @@ Start a session with an agent connected to Carton and ask for a screen, for exam
 - `write_html` and `create_artboard` accept `<style>` blocks, `class` attributes, and shared stylesheets (`css` or `cssPath`). Carton resolves specificity, `!important`, and `@media` at the board's width and stores inline styles so the canvas, exports, and `get_jsx` match. `:root` custom properties are copied where used. Pseudo-classes such as `:hover`, pseudo-elements, and `@keyframes` are reported in `warnings`. `dir` and `lang` attributes are preserved on layers and in `get_jsx`.
 - Local images work via `src="file:///abs/path.png"` or `insert_image`, keeping raw image bytes out of the model context.
 - `update_vector_attributes` edits SVG shapes in place without replacing their layer ID (for example `{"stroke":"#237960","d":"M2 12L8 18L22 3"}`).
-- `get_screenshot` caps inline images near 1.15 megapixels for vision models. Pass `output: "file"` for full-scale PNGs or `region` to crop a specific area.
+- `get_screenshot` caps inline images near 1.15 megapixels. Pass `region` to crop a specific area, use `output: "file"` to save a PNG, or call `export` for larger renders.
 - Call `finish_working_on_nodes` when done to clear the editing indicator on the canvas.
 
 ### Sync boards from a manifest
