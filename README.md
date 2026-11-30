@@ -6,8 +6,8 @@
   </picture>
 
   <p>
-    <strong>An open-source, local alternative to Paper and Paper MCP.</strong><br />
-    A Linux HTML/CSS design editor and MCP server where you and coding agents edit the same canvas.
+    <strong>An open-source, Fully and completely Vibe coded local alternative to Paper and Paper MCP.</strong><br />
+    Currently Linux design editor and MCP server where you and coding agents edit the same canvas.
   </p>
 
   <p>
