@@ -1,0 +1,42 @@
+<div class="screen" layer-name="Billing Overview">
+  <header class="topbar" layer-name="Top Bar">
+    <div class="brand" layer-name="Brand">
+      <div class="brand-mark" layer-name="Logo">K</div>
+      <span>{{workspace}}</span>
+    </div>
+    <div class="pill" layer-name="Plan Status">{{status}}</div>
+  </header>
+  <main class="content" layer-name="Content">
+    <div class="heading" layer-name="Page Header">
+      <div>
+        <h1 class="title" layer-name="Title">{{title}}</h1>
+        <p class="subtitle" layer-name="Subtitle">{{subtitle}}</p>
+      </div>
+    </div>
+    <section class="grid" layer-name="Plans Grid">
+      {{#plans}}
+      <article class="card {{#featured}}card-featured{{/featured}}" layer-name="Plan · {{name}}">
+        <div class="card-header" layer-name="Header">
+          <span class="plan-name">{{name}}</span>
+          {{#badge}}<span class="badge">{{badge}}</span>{{/badge}}
+        </div>
+        <div class="price-row" layer-name="Price">
+          <span class="price">{{price}}</span>
+          <span class="cadence">{{cadence}}</span>
+        </div>
+        <div class="list" layer-name="Features">
+          {{#features}}
+          <div class="row">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M3.5 8.5L6.5 11.5L12.5 5" stroke="#15803d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>{{.}}</span>
+          </div>
+          {{/features}}
+        </div>
+        <div class="cta {{#featured}}cta-primary{{/featured}}" layer-name="Action">{{cta}}</div>
+      </article>
+      {{/plans}}
+    </section>
+  </main>
+</div>

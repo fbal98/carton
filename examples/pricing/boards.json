@@ -1,0 +1,61 @@
+{
+  "css": ["styles.css"],
+  "data": {
+    "workspace": "Kestrel Studio",
+    "status": "Active",
+    "title": "Workspace billing",
+    "subtitle": "Compare seats, storage, and export limits across plans.",
+    "renewalDate": "May 1, 2026",
+    "plans": [
+      {
+        "name": "Starter",
+        "price": "$0",
+        "cadence": "/ month",
+        "cta": "Current plan",
+        "features": [
+          "Up to 3 local workspaces",
+          "PNG and PDF board exports",
+          "Standard MCP tool access"
+        ]
+      },
+      {
+        "name": "Team",
+        "badge": "Popular",
+        "featured": true,
+        "price": "$18",
+        "cadence": "/ seat / month",
+        "cta": "Upgrade to Team",
+        "features": [
+          "Unlimited shared workspaces",
+          "Batch manifest sync and linting",
+          "Priority support and audit log"
+        ]
+      }
+    ],
+    "activePlan": {
+      "name": "Team",
+      "badge": "Current",
+      "price": "$18",
+      "cadence": "/ seat / month",
+      "features": [
+        "Unlimited shared workspaces",
+        "Batch manifest sync and linting",
+        "Priority support and audit log"
+      ]
+    }
+  },
+  "boards": [
+    {
+      "name": "Billing · Desktop",
+      "width": 760,
+      "height": 540,
+      "template": "billing.html"
+    },
+    {
+      "name": "Billing · Mobile",
+      "width": 360,
+      "height": 540,
+      "template": "mobile-card.html"
+    }
+  ]
+}

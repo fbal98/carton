@@ -1,0 +1,23 @@
+name: Feature request
+description: Suggest an editor feature, MCP tool improvement, or packaging target.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      description: Describe the design or agent workflow that feels missing or awkward.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Explain how you expect it to work in the editor, CLI, or MCP server.
+    validations:
+      required: true
+  - type: textarea
+    id: parity
+    attributes:
+      label: Paper / Paper MCP compatibility notes (optional)
+      description: If this relates to an existing Paper or Paper MCP behavior, note the tool name or expected schema.

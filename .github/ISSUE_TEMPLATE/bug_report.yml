@@ -1,0 +1,45 @@
+name: Bug report
+description: Report broken behavior in the Carton editor, CLI, or MCP server.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: >
+        Please redact any `carton serve` bearer-token URLs, private workspace databases,
+        and signed-in page captures before submitting.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe what went wrong and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Run `carton app` or connect an MCP client
+        2. Call ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: input
+    id: distro
+    attributes:
+      label: Linux distribution and desktop environment
+      placeholder: e.g. Arch Linux / Hyprland, Ubuntu 24.04 / GNOME
+    validations:
+      required: true
+  - type: input
+    id: runtime
+    attributes:
+      label: Node.js and Electron/Chromium versions
+      placeholder: e.g. Node 22.13, Chromium 134, Electron 43
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs or MCP output
+      render: shell

@@ -1,0 +1,1310 @@
+[
+  {
+    "name": "open_file",
+    "title": "Open file",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "fileId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pageId": {
+          "type": "string"
+        }
+      },
+      "required": ["fileId"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "list_resources",
+    "title": "List files and folders",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        },
+        "includeArchived": {
+          "type": "boolean"
+        },
+        "parentId": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "create_file",
+    "title": "Create file",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "cloneFileId": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "parentId": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "annotations": {
+      "destructiveHint": true
+    }
+  },
+  {
+    "name": "create_folder",
+    "title": "Create folder",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "parentId": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "annotations": {
+      "destructiveHint": true
+    }
+  },
+  {
+    "name": "rename_resource",
+    "title": "Rename file or folder",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "resourceId": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": ["resourceId", "name"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "destructiveHint": true
+    }
+  },
+  {
+    "name": "archive_resources",
+    "title": "Archive files and folders",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "resourceIds": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": ["resourceIds"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "destructiveHint": true
+    }
+  },
+  {
+    "name": "unarchive_resources",
+    "title": "Unarchive files and folders",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "resourceIds": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": ["resourceIds"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "destructiveHint": true
+    }
+  },
+  {
+    "name": "move_resources",
+    "title": "Move files and folders",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "resourceIds": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "parentId": {
+          "type": "string"
+        }
+      },
+      "required": ["resourceIds", "parentId"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "destructiveHint": true
+    }
+  },
+  {
+    "name": "create_page",
+    "title": "Create page",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "icon": {
+          "type": "string",
+          "enum": [
+            "arrow",
+            "padlock",
+            "check",
+            "cross",
+            "info",
+            "question",
+            "design",
+            "vector",
+            "images",
+            "table",
+            "presentation",
+            "blueprint",
+            "swatches",
+            "bar-chart",
+            "line-chart",
+            "pie-chart",
+            "paper"
+          ]
+        },
+        "fileId": {
+          "type": "string"
+        }
+      },
+      "required": ["fileId"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "destructiveHint": true
+    }
+  },
+  {
+    "name": "update_pages",
+    "title": "Update pages",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "updates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "pageId": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "icon": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "arrow",
+                      "padlock",
+                      "check",
+                      "cross",
+                      "info",
+                      "question",
+                      "design",
+                      "vector",
+                      "images",
+                      "table",
+                      "presentation",
+                      "blueprint",
+                      "swatches",
+                      "bar-chart",
+                      "line-chart",
+                      "pie-chart",
+                      "paper"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": ["pageId"],
+            "additionalProperties": false
+          }
+        },
+        "fileId": {
+          "type": "string"
+        }
+      },
+      "required": ["updates", "fileId"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "destructiveHint": true
+    }
+  },
+  {
+    "name": "arrange_pages",
+    "title": "Arrange pages",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "order": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "divider"
+                  }
+                },
+                "required": ["type"],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "removeDividerIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fileId": {
+          "type": "string"
+        }
+      },
+      "required": ["order", "fileId"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "destructiveHint": true
+    }
+  },
+  {
+    "name": "get_basic_info",
+    "title": "Get file overview",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pageId": {
+          "type": "string"
+        },
+        "fileId": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "get_selection",
+    "title": "Get selection",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "fileId": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "get_node_info",
+    "title": "Get node info",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nodeId": {
+          "type": "string"
+        },
+        "fileId": {
+          "type": "string"
+        }
+      },
+      "required": ["nodeId", "fileId"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "get_children",
+    "title": "Get child nodes",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nodeId": {
+          "type": "string"
+        },
+        "fileId": {
+          "type": "string"
+        }
+      },
+      "required": ["nodeId", "fileId"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "get_screenshot",
+    "title": "Take screenshot",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nodeId": {
+          "type": "string"
+        },
+        "scale": {
+          "type": "number"
+        },
+        "fileId": {
+          "type": "string"
+        },
+        "output": {
+          "type": "string",
+          "enum": ["image", "file"],
+          "description": "image (default) returns the PNG inline; file saves it under Carton's exports folder and returns filePath."
+        }
+      },
+      "required": ["nodeId", "fileId"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "get_jsx",
+    "title": "Get JSX",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nodeId": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string",
+          "enum": ["inline-styles", "tailwind"]
+        },
+        "includeNodeIds": {
+          "type": "boolean"
+        },
+        "includeRootPositioning": {
+          "type": "boolean"
+        },
+        "fileId": {
+          "type": "string"
+        }
+      },
+      "required": ["nodeId", "fileId"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "get_tree_summary",
+    "title": "Get tree summary",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nodeId": {
+          "type": "string"
+        },
+        "depth": {
+          "type": "number"
+        },
+        "fileId": {
+          "type": "string"
+        }
+      },
+      "required": ["nodeId", "fileId"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "get_computed_styles",
+    "title": "Get computed styles",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nodeIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fileId": {
+          "type": "string"
+        }
+      },
+      "required": ["nodeIds", "fileId"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "get_fill_image",
+    "title": "Get fill image",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nodeId": {
+          "type": "string"
+        },
+        "fileId": {
+          "type": "string"
+        }
+      },
+      "required": ["nodeId", "fileId"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "find_nodes",
+    "title": "Find nodes",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pageId": {
+          "type": "string"
+        },
+        "nodeId": {
+          "type": "string"
+        },
+        "textValue": {
+          "type": "string"
+        },
+        "filters": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "styleName": {
+                "type": "string"
+              },
+              "styleValue": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "fileId": {
+          "type": "string"
+        }
+      },
+      "required": ["fileId"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "list_comment_threads",
+    "title": "List comment threads",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pageId": {
+          "type": "string"
+        },
+        "currentPageOnly": {
+          "type": "boolean"
+        },
+        "nodeId": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "resolved", "all"]
+        },
+        "search": {
+          "type": "string"
+        },
+        "searchScope": {
+          "type": "string",
+          "enum": ["first-message", "all-messages"]
+        },
+        "participantUserId": {
+          "type": "string"
+        },
+        "threadAuthorUserId": {
+          "type": "string"
+        },
+        "sortField": {
+          "type": "string",
+          "enum": ["page", "createdAt", "updatedAt"]
+        },
+        "sortDirection": {
+          "type": "string",
+          "enum": ["asc", "desc"]
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 200
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "previewLength": {
+          "type": "integer",
+          "minimum": 20,
+          "maximum": 1000
+        },
+        "fileId": {
+          "type": "string"
+        }
+      },
+      "required": ["fileId"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "get_comment_thread",
+    "title": "Get comment thread",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "commentThreadId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fileId": {
+          "type": "string"
+        }
+      },
+      "required": ["commentThreadId", "fileId"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "list_comment_thread_authors",
+    "title": "List comment authors",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pageId": {
+          "type": "string"
+        },
+        "fileId": {
+          "type": "string"
+        }
+      },
+      "required": ["fileId"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "set_comment_thread_status",
+    "title": "Resolve or reopen comment thread",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "commentThreadId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "status": {
+          "type": "string",
+          "enum": ["open", "resolved"]
+        },
+        "fileId": {
+          "type": "string"
+        }
+      },
+      "required": ["commentThreadId", "status", "fileId"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "destructiveHint": true
+    }
+  },
+  {
+    "name": "get_font_family_info",
+    "title": "Get font family info",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "familyNames": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fileId": {
+          "type": "string"
+        }
+      },
+      "required": ["familyNames", "fileId"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "get_guide",
+    "title": "Get guide",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "topic": {
+          "type": "string"
+        }
+      },
+      "required": ["topic"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "export",
+    "title": "Export nodes",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pageId": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["image", "video"]
+        },
+        "nodes": {
+          "anyOf": [
+            {
+              "type": "string",
+              "const": "nodes-with-exports-only"
+            },
+            {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "format": {
+                      "type": "string",
+                      "enum": [
+                        "avif",
+                        "jpg",
+                        "mp4",
+                        "pdf",
+                        "png",
+                        "svg",
+                        "webm",
+                        "webp"
+                      ]
+                    },
+                    "scale": {
+                      "type": "string",
+                      "pattern": "^\\d+(\\.\\d+)?(x|w|h|p)$"
+                    },
+                    "durationSeconds": {
+                      "default": 10,
+                      "type": "number",
+                      "minimum": 1,
+                      "maximum": 300
+                    },
+                    "pdfQuality": {
+                      "default": "high",
+                      "type": "string",
+                      "enum": ["low", "medium", "high"]
+                    },
+                    "pdfResampling": {
+                      "default": "detailed",
+                      "type": "string",
+                      "enum": ["detailed", "basic"]
+                    }
+                  },
+                  "required": ["format", "scale"],
+                  "additionalProperties": false
+                }
+              }
+            }
+          ]
+        },
+        "fileId": {
+          "type": "string"
+        }
+      },
+      "required": ["nodes", "fileId"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "export_combined_pdf",
+    "title": "Export combined PDF",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nodeIds": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fileId": {
+          "type": "string"
+        }
+      },
+      "required": ["nodeIds", "fileId"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "write_html",
+    "title": "Write HTML to canvas",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "html": {
+          "type": "string"
+        },
+        "targetNodeId": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["insert-children", "replace", "replace-children"]
+        },
+        "fileId": {
+          "type": "string"
+        },
+        "htmlPath": {
+          "type": "string",
+          "description": "Absolute path of a local .html file to read instead of html. Use for large markup."
+        }
+      },
+      "required": ["targetNodeId", "mode", "fileId"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "destructiveHint": true
+    }
+  },
+  {
+    "name": "create_artboard",
+    "title": "Create artboard",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "pageId": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "styles": {
+          "type": "object",
+          "properties": {
+            "width": {
+              "type": "string"
+            },
+            "height": {
+              "type": "string"
+            }
+          },
+          "required": ["width", "height"],
+          "additionalProperties": {
+            "type": ["string", "number"]
+          }
+        },
+        "fileId": {
+          "type": "string"
+        },
+        "html": {
+          "type": "string",
+          "description": "Optional markup for the artboard's children, written in the same call."
+        },
+        "htmlPath": {
+          "type": "string",
+          "description": "Absolute path of a local .html file with the artboard's children."
+        }
+      },
+      "required": ["name", "styles", "fileId"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "destructiveHint": true
+    }
+  },
+  {
+    "name": "delete_nodes",
+    "title": "Delete nodes",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nodeIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fileId": {
+          "type": "string"
+        }
+      },
+      "required": ["nodeIds", "fileId"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "destructiveHint": true,
+      "consequentialHint": true
+    }
+  },
+  {
+    "name": "set_text_content",
+    "title": "Set text content",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "updates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "nodeId": {
+                "type": "string"
+              },
+              "html": {
+                "type": "string"
+              }
+            },
+            "required": ["nodeId", "html"],
+            "additionalProperties": false
+          }
+        },
+        "fileId": {
+          "type": "string"
+        }
+      },
+      "required": ["updates", "fileId"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "destructiveHint": true
+    }
+  },
+  {
+    "name": "rename_nodes",
+    "title": "Rename layers",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "updates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "nodeId": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": ["nodeId", "name"],
+            "additionalProperties": false
+          }
+        },
+        "fileId": {
+          "type": "string"
+        }
+      },
+      "required": ["updates", "fileId"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "destructiveHint": true
+    }
+  },
+  {
+    "name": "update_styles",
+    "title": "Update styles",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "updates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "nodeIds": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "styles": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string"
+                },
+                "additionalProperties": {
+                  "type": ["string", "number"]
+                }
+              }
+            },
+            "required": ["nodeIds", "styles"],
+            "additionalProperties": false
+          }
+        },
+        "fileId": {
+          "type": "string"
+        }
+      },
+      "required": ["updates", "fileId"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "destructiveHint": true
+    }
+  },
+  {
+    "name": "duplicate_nodes",
+    "title": "Duplicate nodes",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nodes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "parentId": {
+                "type": "string"
+              }
+            },
+            "required": ["id"],
+            "additionalProperties": false
+          }
+        },
+        "fileId": {
+          "type": "string"
+        }
+      },
+      "required": ["nodes", "fileId"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "destructiveHint": true
+    }
+  },
+  {
+    "name": "move_nodes",
+    "title": "Move nodes",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "moves": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "nodeId": {
+                    "type": "string"
+                  },
+                  "before": {
+                    "type": "string"
+                  }
+                },
+                "required": ["nodeId", "before"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "nodeId": {
+                    "type": "string"
+                  },
+                  "after": {
+                    "type": "string"
+                  }
+                },
+                "required": ["nodeId", "after"],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "nodeId": {
+                    "type": "string"
+                  },
+                  "parentId": {
+                    "type": "string"
+                  },
+                  "index": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": ["nodeId", "parentId"],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "fileId": {
+          "type": "string"
+        }
+      },
+      "required": ["moves", "fileId"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "destructiveHint": true
+    }
+  },
+  {
+    "name": "finish_working_on_nodes",
+    "title": "Finish working on nodes",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "nodeIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "fileId": {
+          "type": "string"
+        }
+      },
+      "required": ["fileId"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "get_tokens",
+    "title": "Get design tokens",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "types": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "breakpoint",
+              "color",
+              "container",
+              "fontFamily",
+              "fontSize",
+              "fontWeight",
+              "letterSpacing",
+              "lineHeight",
+              "opacity",
+              "radius",
+              "spacing"
+            ]
+          }
+        },
+        "namePattern": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string",
+          "enum": ["json", "css", "tailwind"]
+        },
+        "fileId": {
+          "type": "string"
+        }
+      },
+      "required": ["fileId"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  },
+  {
+    "name": "create_tokens",
+    "title": "Create design tokens",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "tokens": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "breakpoint",
+                  "color",
+                  "container",
+                  "fontFamily",
+                  "fontSize",
+                  "fontWeight",
+                  "letterSpacing",
+                  "lineHeight",
+                  "opacity",
+                  "radius",
+                  "spacing"
+                ]
+              },
+              "name": {
+                "type": "string",
+                "pattern": "^--[a-zA-Z0-9_-]+$"
+              },
+              "value": {
+                "type": ["string", "number"]
+              }
+            },
+            "required": ["type", "name", "value"],
+            "additionalProperties": false
+          }
+        },
+        "fileId": {
+          "type": "string"
+        }
+      },
+      "required": ["tokens", "fileId"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "destructiveHint": true
+    }
+  },
+  {
+    "name": "set_tokens",
+    "title": "Update design tokens",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "tokens": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^--[a-zA-Z0-9_-]+$"
+              },
+              "newName": {
+                "type": "string",
+                "pattern": "^--[a-zA-Z0-9_-]+$"
+              },
+              "value": {
+                "type": ["string", "number"]
+              },
+              "delete": {
+                "type": "boolean"
+              }
+            },
+            "required": ["name"],
+            "additionalProperties": false
+          }
+        },
+        "fileId": {
+          "type": "string"
+        }
+      },
+      "required": ["tokens", "fileId"],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "destructiveHint": true
+    }
+  }
+]

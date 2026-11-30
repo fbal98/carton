@@ -1,0 +1,46 @@
+<div class="screen" layer-name="Mobile Billing">
+  <header class="topbar" layer-name="Top Bar">
+    <div class="brand" layer-name="Brand">
+      <div class="brand-mark" layer-name="Logo">K</div>
+      <span>{{workspace}}</span>
+    </div>
+    <div class="pill" layer-name="Status">{{status}}</div>
+  </header>
+  <main class="mobile-body" layer-name="Body">
+    <div layer-name="Intro">
+      <h1 class="title" layer-name="Title">Current plan</h1>
+      <p class="subtitle" layer-name="Subtitle">Renews on {{renewalDate}}</p>
+    </div>
+    <section class="card card-featured" layer-name="Active Plan Card">
+      <div class="card-header" layer-name="Card Header">
+        <span class="plan-name">{{activePlan.name}}</span>
+        <span class="badge">{{activePlan.badge}}</span>
+      </div>
+      <div class="price-row" layer-name="Price">
+        <span class="price">{{activePlan.price}}</span>
+        <span class="cadence">{{activePlan.cadence}}</span>
+      </div>
+      <div class="list" layer-name="Included">
+        {{#activePlan.features}}
+        <div class="row">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M3.5 8.5L6.5 11.5L12.5 5" stroke="#15803d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>{{.}}</span>
+        </div>
+        {{/activePlan.features}}
+      </div>
+      <div class="cta cta-primary" layer-name="Manage CTA">Manage subscription</div>
+    </section>
+    <section class="usage-box" layer-name="Usage Summary">
+      <div class="usage-top" layer-name="Usage Header">
+        <span>Monthly exports</span>
+        <span>68 / 100</span>
+      </div>
+      <div class="bar-track" layer-name="Progress Bar">
+        <div class="bar-fill" layer-name="Fill"></div>
+      </div>
+      <span class="meta" layer-name="Usage Note">Resets in 9 days</span>
+    </section>
+  </main>
+</div>

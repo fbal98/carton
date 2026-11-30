@@ -1,0 +1,575 @@
+@font-face {
+  font-family: Work;
+  src: local("Work Sans");
+}
+:root {
+  --kraft: #c2854c;
+  --kraft-light: #dfb07d;
+  --kraft-deep: #8f592c;
+  --kraft-tint: #f2e6d8;
+  --paper: #f5f4ea;
+  --paper-surface: #fbfaf6;
+  --paper-stage: #ece9dc;
+  --paper-dot: #c9c3b3;
+  --ink: #0b0b0b;
+  --ink-hover: #262420;
+  --text: #1c1a17;
+  --text-muted: #5e594f;
+  --text-subtle: #8b8477;
+  --border: #ded9cb;
+  --border-subtle: #eae6db;
+  --hover: #efece2;
+  --danger: #a33631;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  color: var(--text);
+  font:
+    13px Work,
+    "Adwaita Sans",
+    "Segoe UI",
+    system-ui,
+    sans-serif;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  min-height: 29px;
+  padding: 5px 9px;
+}
+button:hover {
+  background: var(--hover);
+}
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--kraft-deep);
+  outline-offset: 2px;
+}
+header {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  padding: 0 14px;
+  gap: 4px;
+  background: var(--paper-surface);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-size: 19px;
+  font-weight: 710;
+  letter-spacing: -0.8px;
+  margin-right: 12px;
+}
+.brand img {
+  width: 24px;
+  height: 24px;
+}
+#files {
+  color: var(--text-muted);
+}
+#files span {
+  color: var(--text-subtle);
+}
+.spacer {
+  flex: 1;
+}
+.rule {
+  height: 18px;
+  width: 1px;
+  background: var(--border);
+  margin: 0 8px;
+}
+#export,
+#startboard,
+#submit,
+.primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+#export:hover,
+#submit:hover,
+.primary:hover,
+#startboard:hover {
+  background: var(--ink-hover);
+}
+main {
+  display: grid;
+  grid-template-columns: var(--left, 240px) minmax(0, 1fr) 252px;
+  flex: 1;
+  min-height: 0;
+}
+.left,
+.right {
+  overflow: auto;
+  background: var(--paper-surface);
+}
+.left {
+  border-right: 1px solid var(--border);
+}
+.right {
+  border-left: 1px solid var(--border);
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+}
+/* Pages and layers scroll separately, so a long layer tree never pushes the page list away. */
+.left {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+#left-resize {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  width: 6px;
+  cursor: col-resize;
+  z-index: 1;
+}
+#left-resize:hover,
+#left-resize:focus-visible,
+.resizing #left-resize {
+  outline: none;
+  box-shadow: inset -2px 0 var(--kraft-deep);
+}
+/* The canvas iframe would swallow pointer moves mid-drag. */
+.resizing #canvas {
+  pointer-events: none;
+}
+.resizing {
+  cursor: col-resize;
+  user-select: none;
+}
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+#pages-panel {
+  flex: 0 1 auto;
+  max-height: 40%;
+  border-bottom: 1px solid var(--border-subtle);
+}
+#layers-panel {
+  flex: 1 1 0;
+}
+.left .row {
+  flex: none;
+  height: 43px;
+  padding: 0 13px;
+}
+.left h2 {
+  font-size: inherit;
+  letter-spacing: 0;
+}
+#pages,
+#layers {
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 6px 12px;
+}
+#pages hr {
+  border: 0;
+  border-top: 1px solid var(--border-subtle);
+  margin: 6px 9px;
+}
+#pages button,
+.layer,
+.file-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.active {
+  background: var(--kraft-tint);
+  color: var(--kraft-deep);
+}
+.glyph {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+/* 10px per level, with a faint guide under each ancestor's toggle so deep rows stay traceable. */
+.layer {
+  gap: 4px;
+  min-height: 29px;
+  padding-inline: calc(2px + 10px * var(--depth)) 9px;
+  border-radius: 6px;
+  cursor: pointer;
+  user-select: none;
+  background-image: repeating-linear-gradient(
+    to right,
+    transparent 0 9px,
+    var(--border) 9px 10px
+  );
+  background-size: calc(10px * var(--depth)) 100%;
+  background-position: 1px 0;
+  background-repeat: no-repeat;
+}
+.layer:hover {
+  background-color: var(--hover);
+}
+.layer.active {
+  background-color: var(--kraft-tint);
+}
+#pages button:focus-visible,
+.layer:focus-visible {
+  outline: 2px solid var(--kraft-deep);
+  outline-offset: -2px;
+}
+.twisty {
+  position: relative;
+  flex: none;
+  width: 16px;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+}
+.layer .name,
+#pages .name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Widen the 16px toggle to a 24px target over the empty indent beside it. */
+.twisty::before {
+  content: "";
+  position: absolute;
+  inset: 0 -4px;
+}
+#nolayers {
+  padding: 4px 19px;
+  color: var(--text-muted);
+}
+#stage {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--paper-stage);
+  background-image: radial-gradient(var(--paper-dot) 0.85px, transparent 0.85px);
+  background-size: 16px 16px;
+}
+#canvas {
+  width: 100%;
+  height: 100%;
+  border: none;
+  display: block;
+}
+#tools,
+#zoom {
+  position: absolute;
+  bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  background: var(--paper-surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 4px;
+  box-shadow: 0 3px 12px rgba(11, 11, 11, 0.08);
+}
+#tools {
+  left: 50%;
+  transform: translateX(-50%);
+}
+#tools button {
+  font-size: 19px;
+  width: 33px;
+  height: 32px;
+  line-height: 20px;
+}
+#tools i {
+  height: 18px;
+  border-left: 1px solid var(--border);
+  margin: 0 3px;
+}
+#zoom {
+  bottom: auto;
+  top: 13px;
+  right: 13px;
+  font-variant-numeric: tabular-nums;
+}
+#zoom button {
+  min-height: 23px;
+  padding: 2px 6px;
+}
+#empty {
+  position: absolute;
+  top: 43%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+#empty img {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(11, 11, 11, 0.08);
+}
+h1 {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.6px;
+  color: var(--ink);
+}
+#tabs {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 7px 3px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+#tabs button {
+  padding: 5px 8px;
+}
+#inspector section {
+  padding: 15px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+h2,
+h3,
+p {
+  margin: 0;
+}
+h2 {
+  font-size: 17px;
+  letter-spacing: -0.4px;
+  color: var(--ink);
+}
+h3 {
+  font-size: 13px;
+  margin-bottom: 10px;
+  color: var(--ink);
+}
+.muted,
+.hint {
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+.hint {
+  font-size: 12px;
+  margin: 7px 0;
+}
+.formgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+.field {
+  display: grid;
+  gap: 5px;
+  margin: 8px 0;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.field input,
+.field select,
+.field textarea,
+.entry {
+  width: 100%;
+  min-width: 0;
+  padding: 7px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--text);
+}
+.field textarea {
+  resize: vertical;
+  min-height: 75px;
+  line-height: 1.4;
+}
+.field code,
+textarea.code {
+  font:
+    12px/1.5 ui-monospace,
+    monospace;
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+}
+.buttons button,
+.secondary {
+  border: 1px solid var(--border);
+  background: var(--paper-surface);
+}
+.token-row,
+.comment {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  overflow-wrap: anywhere;
+}
+.token-row small,
+.comment small {
+  display: block;
+  color: var(--text-muted);
+}
+.swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 5px;
+  border: 1px solid rgba(11, 11, 11, 0.14);
+  border-radius: 2px;
+  vertical-align: middle;
+}
+.comment p {
+  margin: 5px 0;
+  white-space: pre-wrap;
+}
+dialog {
+  width: min(500px, 90vw);
+  background: var(--paper-surface);
+  color: inherit;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  max-height: 80vh;
+  box-shadow: 0 12px 60px rgba(11, 11, 11, 0.18);
+}
+dialog::backdrop {
+  background: rgba(11, 11, 11, 0.32);
+}
+dialog footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 7px;
+  margin-top: 12px;
+}
+dialog .error {
+  color: var(--danger);
+  margin-top: 8px;
+}
+.file-row {
+  padding: 6px;
+}
+#notice {
+  position: fixed;
+  left: 50%;
+  bottom: 68px;
+  max-width: 80vw;
+  transform: translateX(-50%);
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 8px;
+  padding: 8px 14px;
+  z-index: 3;
+  white-space: pre-line;
+}
+#notice:empty {
+  display: none;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 1020px) {
+  main {
+    grid-template-columns: var(--left, 200px) minmax(0, 1fr) 218px;
+  }
+}
+/* Narrow windows: the side panels become overlays opened from the header, so the canvas keeps its width. */
+.drawer-toggle {
+  display: none;
+}
+@media (max-width: 720px) {
+  header {
+    flex-wrap: wrap;
+    height: auto;
+    min-height: 52px;
+    padding-block: 6px;
+  }
+  .brand {
+    margin-right: 0;
+  }
+  #files {
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  #toggle-left {
+    display: block;
+  }
+  main {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr) 185px;
+  }
+  .left {
+    position: absolute;
+    inset-block: 0;
+    z-index: 4;
+    box-shadow: 0 12px 60px rgba(11, 11, 11, 0.18);
+    display: none;
+    inset-inline-start: 0;
+    width: min(280px, 85%);
+  }
+  body.left-open .left {
+    display: flex;
+  }
+  #left-resize {
+    display: none;
+  }
+  #tools {
+    max-width: calc(100% - 16px);
+  }
+  #tools button {
+    width: 28px;
+    padding: 2px;
+  }
+}
+@media (max-width: 480px) {
+  #toggle-right {
+    display: block;
+  }
+  main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .right {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    z-index: 4;
+    width: min(300px, 92%);
+    display: none;
+    box-shadow: 0 12px 60px rgba(11, 11, 11, 0.18);
+  }
+  body.right-open .right {
+    display: block;
+  }
+}

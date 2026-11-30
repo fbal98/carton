@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Carton</title>
+    <link rel="icon" href="/icon.svg" />
+    <link rel="stylesheet" href="/app.css" />
+  </head>
+  <body>
+    <header>
+      <button
+        id="toggle-left"
+        class="drawer-toggle"
+        aria-controls="left-panel"
+        aria-expanded="false"
+        aria-label="Pages and layers"
+        title="Pages and layers"
+      >
+        ☰
+      </button>
+      <div class="brand"><img src="/mark.svg" alt="" />Carton</div>
+      <button id="files" title="Workspace files">
+        Workspace <span>／</span> <strong id="filename">Untitled</strong> ▾
+      </button>
+      <div class="spacer"></div>
+      <button data-action="undo" title="Undo (Ctrl+Z)">↶</button
+      ><button data-action="redo" title="Redo (Ctrl+Shift+Z or Ctrl+Y)">↷</button>
+      <div class="rule"></div>
+      <button id="import-url">Import URL</button>
+      <button id="connect">Connect MCP</button
+      ><button id="export">Export</button
+      ><button
+        id="toggle-right"
+        class="drawer-toggle"
+        aria-controls="right-panel"
+        aria-expanded="false"
+      >
+        Inspector
+      </button>
+    </header>
+    <main>
+      <aside class="left" id="left-panel" aria-label="Pages and layers">
+        <section class="panel" id="pages-panel">
+          <div class="row">
+            <h2 id="pages-title">Pages</h2
+            ><button id="newpage" title="Add page" aria-label="Add page">
+              +
+            </button>
+          </div>
+          <nav id="pages" aria-labelledby="pages-title"></nav>
+        </section>
+        <section class="panel" id="layers-panel">
+          <div class="row">
+            <h2 id="layers-title">Layers</h2
+            ><button
+              id="newboard"
+              title="New artboard (A)"
+              aria-label="New artboard"
+            >
+              +
+            </button>
+          </div>
+          <div
+            id="layers"
+            role="tree"
+            aria-labelledby="layers-title"
+            aria-multiselectable="true"
+          ></div>
+          <p id="nolayers" hidden>No layers yet</p>
+        </section>
+        <div
+          id="left-resize"
+          role="separator"
+          aria-orientation="vertical"
+          aria-label="Resize pages and layers"
+          title="Drag to resize, double-click to reset"
+          tabindex="0"
+        ></div>
+      </aside>
+      <section id="stage" aria-label="Design canvas">
+        <iframe
+          id="canvas"
+          title="Editable canvas"
+          sandbox="allow-same-origin"
+        ></iframe>
+        <div id="empty" hidden>
+          <img src="/icon.svg" alt="" />
+          <h1>Your canvas is ready</h1>
+          <button id="startboard">Create an artboard</button>
+        </div>
+        <div id="tools" role="toolbar" aria-label="Canvas tools">
+          <button data-tool="select" title="Select (V)" aria-label="Select">
+            ↖</button
+          ><button data-tool="hand" title="Pan (H)" aria-label="Pan">✥</button
+          ><i></i
+          ><button data-tool="board" title="Artboard (A)" aria-label="Artboard">
+            ▦</button
+          ><button
+            data-tool="frame"
+            title="Rectangle (R)"
+            aria-label="Rectangle"
+          >
+            □</button
+          ><button data-tool="text" title="Text (T)" aria-label="Text">T</button
+          ><button
+            data-tool="pen"
+            title="Pen (P) · double-click to finish"
+            aria-label="Pen"
+          >
+            ✎</button
+          ><i></i
+          ><button id="import" title="Import HTML or image" aria-label="Import">
+            ↥
+          </button>
+        </div>
+        <div id="zoom">
+          <button id="minus" aria-label="Zoom out">−</button
+          ><button id="fit" title="Fit page" aria-label="Fit page">100%</button
+          ><button id="plus" aria-label="Zoom in">+</button>
+        </div>
+      </section>
+      <aside class="right" id="right-panel" aria-label="Inspector">
+        <nav id="tabs" aria-label="Inspector">
+          <button data-tab="Design">Design</button
+          ><button data-tab="Theme">Theme</button
+          ><button data-tab="Comments">Comments</button>
+        </nav>
+        <div id="inspector"></div>
+      </aside>
+    </main>
+    <dialog id="dialog">
+      <form id="form">
+        <div class="row">
+          <h2 id="modal-title"></h2>
+          <button type="button" id="close" aria-label="Close">×</button>
+        </div>
+        <div id="fields"></div>
+        <p class="error" id="dialog-error"></p>
+        <footer>
+          <button type="button" id="cancel">Cancel</button
+          ><button id="submit">Apply</button>
+        </footer>
+      </form>
+    </dialog>
+    <div id="notice" role="status" aria-live="polite"></div>
+    <input id="asset" type="file" accept="image/*,text/html,.svg" hidden />
+    <script src="/shaders.js"></script>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

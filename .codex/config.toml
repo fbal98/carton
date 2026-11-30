@@ -1,0 +1,9 @@
+[mcp_servers.carton]
+command = "carton"
+args = ["mcp"]
+enabled_tools = [
+  "get_basic_info", "get_selection", "get_children", "get_node_info",
+  "get_tree_summary", "import_url", "import_component", "capture_element", "create_artboard", "write_html", "sync_boards", "update_vector_attributes",
+  "update_styles", "set_text_content", "move_nodes", "duplicate_nodes",
+  "delete_nodes", "export", "get_screenshot", "get_jsx", "finish_working_on_nodes", "insert_image",
+]

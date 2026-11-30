@@ -1,0 +1,56 @@
+{
+  "name": "carton-design",
+  "version": "0.1.0",
+  "description": "Local, open-source Linux design editor and MCP server compatible with Paper MCP",
+  "license": "MIT",
+  "author": "Firas",
+  "homepage": "https://github.com/fbal98/carton#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fbal98/carton.git"
+  },
+  "bugs": {
+    "url": "https://github.com/fbal98/carton/issues"
+  },
+  "keywords": [
+    "design-tool",
+    "mcp",
+    "model-context-protocol",
+    "paper-alternative",
+    "html",
+    "css",
+    "linux",
+    "ui-design",
+    "vector-editor"
+  ],
+  "private": true,
+  "type": "module",
+  "bin": {
+    "carton": "./bin/carton.js"
+  },
+  "scripts": {
+    "start": "node bin/carton.js app",
+    "mcp": "node bin/carton.js mcp",
+    "test": "node --test",
+    "install:desktop": "node bin/install-desktop.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@paper-design/shaders": "0.0.82",
+    "ajv": "^8.20.0",
+    "css-tree": "^3.2.1",
+    "esbuild": "^0.28.2",
+    "parse5": "^8.1.1",
+    "pdf-lib": "^1.17.1",
+    "playwright-core": "^1.65.1",
+    "sharp": "^0.35.5",
+    "vite": "^8.3.8"
+  },
+  "devDependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}
